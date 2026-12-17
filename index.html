@@ -3,237 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>방부목 데크 보수 · 부분교체 · 오일스테인 시공 | BANG-BU DECK</title>
-  <meta name="description" content="방부목 데크 부식·갈라짐 부분 교체, 피스 들뜸 정비, 오일스테인 마감 및 하부 수평·계단 보수. 서울, 경기, 인천, 춘천 현장 대응." />
-  <meta property="og:title" content="방부목 데크 보수 · 부분교체 · 오일스테인 시공" />
-  <meta property="og:description" content="필요한 방부목 부위만 선별 교체하고 오일스테인 마감 및 하부 정비를 진행합니다." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://organiccej.github.io/deck/" />
-  <link rel="canonical" href="https://organiccej.github.io/deck/" />
+  <title>DECK KILLER | 데크 시공 · 방부목 보수 · 합성데크 교체 전문</title>
+  <meta name="description" content="서울·경기·인천·춘천 방부목 데크 부분 보수, 합성데크 교체, 아연각관 하부 보강, 오일스테인 복원 전문. 전면 교체 전 안전 진단과 합리적인 부분 시공을 제안합니다." />
+  <meta name="keywords" content="데크시공, 방부목보수, 합성데크교체, 테라스데크, 데크수리, 데크킬러, 구리데크, 남양주데크, 춘천데크" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://organiccej.github.io/deck/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DECK KILLER | 데크 시공 · 방부목 보수 전문" />
+  <meta property="og:description" content="부식된 방부목 발 빠짐 수리, 합성데크·아연각관 하부 보강 교체, 오일스테인 도장 전문" />
+  <meta property="og:url" content="https://organiccej.github.io/deck/" />
   <style>
     :root {
-      --bg: #f6f4f0;
-      --surface: #ffffff;
-      --ink: #1b1a18;
-      --muted: #5c5852;
-      --line: #e3dfd7;
-      --accent: #8c5828;
-      --accent-dark: #6b411b;
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --line: #2a2a2a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #d4a373;
+      --max: 1180px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* Header */
     header {
-      background: var(--surface);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(15,15,15,0.82); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 10;
     }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 64px;
+    .nav-wrap {
+      max-width: var(--max); margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 1.08rem;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      text-decoration: none;
+    .brand { font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 24px; font-size: 13px; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    /* Hero Slider */
+    .hero {
+      position: relative; height: 82vh; min-height: 540px; max-height: 820px;
+      margin-top: 57px; overflow: hidden;
     }
-    .nav-links { display: flex; gap: 20px; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.94rem;
+    .slide {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease;
     }
-    .nav-links a:hover { color: var(--accent); }
-    .hero { padding: 56px 0 36px; }
-    .hero-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 36px 32px;
+    .slide.active { opacity: 1; }
+    .slide img { height: 100%; filter: brightness(0.45); }
+    .hero-content {
+      position: absolute; inset: 0; z-index: 2;
+      max-width: var(--max); margin: 0 auto; padding: 0 24px;
+      display: flex; flex-direction: column; justify-content: center;
     }
-    .badge {
-      display: inline-block;
-      background: #f3eae1;
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+    .eyebrow {
+      font-size: 12px; letter-spacing: 0.2em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 16px;
     }
-    h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.45rem);
-      line-height: 1.25;
-      margin-bottom: 14px;
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px); font-weight: 700; line-height: 1.2;
+      letter-spacing: -0.02em; margin-bottom: 20px; max-width: 720px;
     }
-    .lead {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 700px;
-      margin-bottom: 24px;
-    }
-    .hero-img {
-      width: 100%;
-      max-height: 380px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #ece7de;
-      display: block;
-    }
-    section { padding: 32px 0; }
-    h2 { font-size: 1.38rem; margin-bottom: 16px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-    }
-    .card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #ece7de;
-      margin-bottom: 14px;
-      display: block;
-    }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px 24px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .cta-box {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 16px;
-      padding: 32px;
-      margin: 20px 0 52px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .cta-box h2 { color: #fff; margin-bottom: 6px; }
-    .cta-box p { opacity: 0.92; font-size: 0.95rem; }
+    .hero p { color: #d4d4d4; max-width: 560px; font-size: 16px; margin-bottom: 32px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
-      display: inline-block;
-      background: #fff;
-      color: var(--accent-dark);
-      font-weight: 700;
-      padding: 12px 22px;
-      border-radius: 10px;
-      text-decoration: none;
+      display: inline-block; padding: 14px 26px; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.06em; border: 1px solid var(--text); transition: 0.2s;
     }
+    .btn.primary { background: var(--text); color: var(--bg); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+    .btn.ghost:hover { background: rgba(255,255,255,0.1); }
+    .slider-dots {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 3;
+    }
+    .dot {
+      width: 28px; height: 2px; background: rgba(255,255,255,0.35);
+      cursor: pointer; border: none; transition: 0.3s;
+    }
+    .dot.active { background: var(--accent); }
+
+    /* Sections */
+    section { max-width: var(--max); margin: 0 auto; padding: 92px 24px; }
+    .sec-head { margin-bottom: 48px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Services */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); padding: 28px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card .num { font-size: 12px; color: var(--accent); letter-spacing: 0.14em; }
+    .card h3 { font-size: 18px; font-weight: 600; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Cases */
+    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .case-card { background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+    .ba-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+    .ba-item { position: relative; aspect-ratio: 4/3; background: #111; }
+    .ba-item img { height: 100%; }
+    .ba-tag {
+      position: absolute; top: 10px; left: 10px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; padding: 4px 8px; background: rgba(0,0,0,0.75); color: #fff;
+    }
+    .case-body { padding: 20px 22px; }
+    .case-meta { font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+    .case-body h3 { font-size: 17px; margin-bottom: 6px; }
+    .case-body p { font-size: 13px; color: var(--muted); }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px;
+    }
+    .contact-info h3 { font-size: 22px; margin-bottom: 12px; }
+    .contact-info p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .phone-big { font-size: 26px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+    .quote-tpl {
+      background: #111; border: 1px solid var(--line); padding: 20px;
+      font-size: 13px; color: #d4d4d4; white-space: pre-line; margin-bottom: 14px;
+    }
+
     footer {
-      border-top: 1px solid var(--line);
-      padding: 26px 0 44px;
-      color: var(--muted);
-      font-size: 0.88rem;
+      border-top: 1px solid var(--line); padding: 36px 24px;
+      text-align: center; font-size: 12px; color: var(--muted);
     }
-    @media (max-width: 640px) {
-      .hero-box { padding: 24px 20px; }
-      .nav-links { gap: 12px; font-size: 0.88rem; }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .case-grid, .contact-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { gap: 14px; font-size: 12px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .hero { height: 72vh; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="./">BANG-BU DECK</a>
-      <nav class="nav-links">
-        <a href="#work">방부목 시공</a>
-        <a href="#area">출장 지역</a>
-        <a href="#contact">상담 안내</a>
-      </nav>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">DECK <span>KILLER</span></a>
+    <nav>
+      <a href="#services">서비스</a>
+      <a href="#cases">시공사례</a>
+      <a href="deck-archive.html">아카이브</a>
+      <a href="#contact">견적문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="slide active"><img src="assets/slide1.png" alt="방부목 데크 보수 및 시공 현장" /></div>
+  <div class="slide"><img src="assets/slide2.png" alt="합성데크 교체 및 아연각관 하부 보강" /></div>
+  <div class="slide"><img src="assets/slide3.png" alt="테라스 데크 부분 복원 작업" /></div>
+  <div class="slide"><img src="assets/slide4.png" alt="상가 및 주택 데크 오일스테인 마감" /></div>
+  <div class="hero-content">
+    <div class="eyebrow">SEOUL · GYEONGGI · INCHEON · CHUNCHEON</div>
+    <h1>썩은 데크, 무조건 다 뜯지 않고<br />정확하게 진단해 복원합니다.</h1>
+    <p>방부목 발 빠짐 부분 수리부터 합성데크·아연각관 하부 보강 교체, 오일스테인 마감까지 현장에 맞는 최적의 공법을 제안합니다.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn primary">빠른 사진 견적 문의</a>
+      <a href="deck-archive.html" class="btn ghost">시공 아카이브 보기</a>
     </div>
-  </header>
+  </div>
+  <div class="slider-dots" id="dots"></div>
+</div>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="hero-box">
-        <span class="badge">방부목 데크 · 부분교체 · 오일스테인 마감</span>
-        <h1>썩고 헐거워진 방부목 데크,<br />필요한 곳만 골라 정밀하게 정비합니다</h1>
-        <p class="lead">
-          야외 방부목 데크의 부식·갈라짐·피스 들뜸과 변색 부위를 살필 수 있는 범위만큼 선별 교체하고,
-          오일스테인 마감과 하부 하지·수평 점검까지 한 번에 진행합니다.
-        </p>
-        <img class="hero-img" src="hero.jpg" alt="방부목 데크 부분보수 및 정비 현장" onerror="this.style.display='none'" />
-      </div>
-    </section>
-
-    <section id="work">
-      <h2>방부목 데크 주요 작업</h2>
-      <div class="grid">
-        <article class="card">
-          <img src="bangbu-replace.jpg" alt="방부목 데크 상판 부분 교체 및 피스 체결" onerror="this.style.display='none'" />
-          <h3>방부목 상판 부분 교체</h3>
-          <p>갈라짐이나 부식이 진행된 방부목 부재를 떼어내고 규격에 맞춰 선별 교체한 뒤 피스를 단단히 고정합니다.</p>
-        </article>
-        <article class="card">
-          <img src="stain-finish.jpg" alt="방부목 데크 오일스테인 마감" onerror="this.style.display='none'" />
-          <h3>오일스테인 도포 · 표면 보호</h3>
-          <p>습기와 자외선에 노출된 방부목 표면을 정리하고 오일스테인을 발라 목재 수명과 색감을 관리합니다.</p>
-        </article>
-        <article class="card">
-          <img src="frame-level.jpg" alt="데크 하부 골조 및 수평·계단 점검" onerror="this.style.display='none'" />
-          <h3>하부 하지 · 수평 · 계단 정비</h3>
-          <p>하부 각관·지지부와 수평, 계단·경사로 단차를 확인해 흔들림과 걸림 현상을 줄이도록 손봅니다.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="area">
-      <h2>주요 출장 지역 및 안내</h2>
-      <div class="info-box">
-        <p>
-          <strong>서울 · 경기 · 인천 · 춘천</strong> 현장을 중심으로 방부목 데크 보수 및 부분 교체를 진행합니다.
-          데크 전체 모습과 부식·들뜸 부위 근접 사진, 대략적인 면적(가로×세로 또는 평수)을 보내주시면
-          보수 범위와 자재·인건·폐기물 처리 기준을 바탕으로 안내해 드립니다.
-        </p>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="cta-box">
-        <div>
-          <h2>방부목 데크 현장 사진으로 상담하세요</h2>
-          <p>손상된 부위 사진과 전체 데크 사진을 함께 보내주시면 빠르게 확인해 드립니다.</p>
-        </div>
-        <a class="btn" href="tel:010-8145-5425">전화 문의 010-8145-5425</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>마이홈 리페어 랩 · 클래식 복원연구소 · 방부목 데크 시공 안내</p>
-      <p>https://organiccej.github.io/deck/</p>
+<section id="services">
+  <div class="sec-head">
+    <h2>전문 시공 영역</h2>
+    <p>하부 구조물의 부식 정도와 사용 환경을 먼저 확인한 뒤 불필요한 전면 교체를 줄입니다.</p>
+  </div>
+  <div class="grid-4">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>방부목 부분 보수</h3>
+      <p>밟았을 때 꺼지거나 갈라진 상판만 선별해 교체하고 주변 색상과 이질감을 줄여 마감합니다.</p>
     </div>
-  </footer>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>합성데크·아연각관 교체</h3>
+      <p>부식된 목재 장선을 아연각관 하지로 보강하고 내수성이 뛰어난 합성데크로 안전하게 교체합니다.</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>셀프 시공 실패 복구</h3>
+      <p>들뜸, 단차, 배수 불량, 비틀림이 발생한 기존 시공을 해체·재정렬하여 정상화합니다.</p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>오일스테인 · 방수 코팅</h3>
+      <p>샌딩과 오염 제거 후 자외선 및 빗물 차단에 강한 오일스테인을 도포해 수명을 연장합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="sec-head">
+    <h2>대표 시공 사례</h2>
+    <p>실제 현장의 작업 전후 비교입니다. 더 많은 기록은 아카이브에서 확인할 수 있습니다.</p>
+  </div>
+  <div class="case-grid">
+    <div class="case-card">
+      <div class="ba-wrap">
+        <div class="ba-item"><span class="ba-tag">BEFORE</span><img src="assets/case1-before.jpg" alt="구리 수택동 데크 부식 전" /></div>
+        <div class="ba-item"><span class="ba-tag">AFTER</span><img src="assets/case1-after.jpg" alt="구리 수택동 합성데크 교체 후" /></div>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">구리 수택동 · 합성데크 교체</div>
+        <h3>방부목 부식 및 발 빠짐 아연각관 보강 교체</h3>
+        <p>노후화된 목재 하부 장선을 철거하고 아연각관으로 보강한 뒤 합성데크로 안전하게 시공했습니다.</p>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="ba-wrap">
+        <div class="ba-item"><span class="ba-tag">BEFORE</span><img src="assets/case2-before.jpg" alt="박달동 셀프 시공 실패 전" /></div>
+        <div class="ba-item"><span class="ba-tag">AFTER</span><img src="assets/case2-after.jpg" alt="박달동 데크 복구 후" /></div>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">안양 박달동 · 셀프 복구</div>
+        <h3>수평 불량 및 들뜸 데크 재정렬 복구</h3>
+        <p>간격과 고정이 무너진 상판을 분리해 하부 수평을 다시 잡고 피스 보강으로 안정화했습니다.</p>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="ba-wrap">
+        <div class="ba-item"><span class="ba-tag">BEFORE</span><img src="assets/case3-before.jpg" alt="테라스 방부목 노후 전" /></div>
+        <div class="ba-item"><span class="ba-tag">AFTER</span><img src="assets/case3-after.jpg" alt="테라스 방부목 부분 교체 후" /></div>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">남양주 · 부분 보수</div>
+        <h3>주택 테라스 부식 상판 선별 교체</h3>
+        <p>하부 구조가 건전한 구간은 살리고 파손된 상판만 부분 교체해 비용을 절감했습니다.</p>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="ba-wrap">
+        <div class="ba-item"><span class="ba-tag">BEFORE</span><img src="assets/case4-before.jpg" alt="상가 입구 데크 변색 전" /></div>
+        <div class="ba-item"><span class="ba-tag">AFTER</span><img src="assets/case4-after.jpg" alt="상가 입구 데크 복원 후" /></div>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">서울 · 상가 데크</div>
+        <h3>오일스테인 재도장 및 보강 마감</h3>
+        <p>표면 오염을 세척·연마하고 내후성 오일스테인을 도포해 미관과 내구성을 복원했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <div class="contact-info">
+      <h3>간편 사진 견적 문의</h3>
+      <p>아래 양식을 복사해 문자나 이메일로 현장 사진 2~3장과 함께 보내주시면 빠르게 진단해 드립니다.</p>
+      <div class="phone-big"><a href="tel:010-8145-5425">010-8145-5425</a></div>
+      <p style="margin-top:8px;">이메일: eunjong88@naver.com · 출장지역: 서울 / 경기 / 인천 / 춘천</p>
+    </div>
+    <div>
+      <div class="quote-tpl" id="quoteTpl">1. 현장 지역(동까지):
+2. 데크 종류(방부목 / 합성데크 / 미상):
+3. 작업 희망 내용(부분 보수 / 전체 교체 / 오일스테인):
+4. 대략적인 면적 또는 가로x세로 사이즈:
+5. 증상(부식·발빠짐·들뜸·변색 등):</div>
+      <button class="btn primary" style="width:100%; cursor:pointer;" onclick="copyQuote()">견적 양식 복사하기</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 DECK KILLER · 마이홈 리페어 랩 | 대표 차은종 | 010-8145-5425
+</footer>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('dots');
+  let idx = 0;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.onclick = () => goSlide(i);
+    dotsWrap.appendChild(b);
+  });
+
+  const dots = document.querySelectorAll('.dot');
+  function goSlide(n) {
+    slides[idx].classList.remove('active');
+    dots[idx].classList.remove('active');
+    idx = n;
+    slides[idx].classList.add('active');
+    dots[idx].classList.add('active');
+  }
+  setInterval(() => goSlide((idx + 1) % slides.length), 5000);
+
+  function copyQuote() {
+    const text = document.getElementById('quoteTpl').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('견적 양식이 복사되었습니다. 문자(010-8145-5425)로 붙여넣어 보내주세요.');
+    });
+  }
+</script>
 </body>
 </html>
