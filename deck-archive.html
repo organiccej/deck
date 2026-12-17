@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시공 아카이브 | DECK KILLER</title>
+  <meta name="description" content="방부목 데크 부분 수리, 합성데크 교체, 아연각관 보강 시공 사례 아카이브." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://organiccej.github.io/deck/deck-archive.html" />
+  <style>
+    :root { --bg:#0f0f0f; --surface:#181818; --line:#2a2a2a; --text:#f5f5f5; --muted:#a3a3a3; --accent:#d4a373; --max:1180px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic",sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    header { position:sticky; top:0; background:rgba(15,15,15,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .nav-wrap { max-width:var(--max); margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:700; letter-spacing:0.16em; font-size:15px; }
+    .brand span { color:var(--accent); }
+    main { max-width:var(--max); margin:0 auto; padding:56px 24px 96px; }
+    h1 { font-size:32px; margin-bottom:10px; }
+    .sub { color:var(--muted); margin-bottom:32px; font-size:14px; }
+    .controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+    .filter-btn {
+      background:var(--surface); border:1px solid var(--line); color:var(--muted);
+      padding:8px 16px; font-size:13px; cursor:pointer;
+    }
+    .filter-btn.active { border-color:var(--accent); color:var(--text); }
+    .search {
+      flex:1; min-width:200px; background:var(--surface); border:1px solid var(--line);
+      color:var(--text); padding:8px 14px; font-size:13px;
+    }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
+    .item { background:var(--surface); border:1px solid var(--line); padding:20px; }
+    .item .tag { font-size:11px; color:var(--accent); letter-spacing:0.08em; margin-bottom:6px; }
+    .item h2 { font-size:17px; margin-bottom:8px; }
+    .item p { font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">DECK <span>KILLER</span></a>
+    <a href="index.html" style="font-size:13px; color:var(--muted);">← 메인으로</a>
+  </div>
+</header>
+<main>
+  <h1>시공 아카이브</h1>
+  <p class="sub">지역별·공법별 데크 수리 및 교체 작업 기록입니다.</p>
+  <div class="controls">
+    <button class="filter-btn active" onclick="setFilter('all', this)">전체</button>
+    <button class="filter-btn" onclick="setFilter('합성데크', this)">합성데크</button>
+    <button class="filter-btn" onclick="setFilter('부분보수', this)">부분보수</button>
+    <button class="filter-btn" onclick="setFilter('복구', this)">셀프복구</button>
+    <input type="text" class="search" id="q" placeholder="지역 또는 키워드 검색 (예: 구리, 방부목)" oninput="render()" />
+  </div>
+  <div class="grid" id="list"></div>
+</main>
+<script>
+  const data = [
+    { cat:'합성데크', loc:'구리 수택동', title:'방부목 부식·발 빠짐 합성데크 교체', desc:'노후 목재 장선 철거 후 아연각관 하부 보강 및 합성데크 교체 완료.' },
+    { cat:'복구', loc:'안양 박달동', title:'셀프 데크 시공 실패 복구', desc:'단차·들뜸 상판 해체 후 수평 재정렬 및 보강 시공.' },
+    { cat:'부분보수', loc:'남양주', title:'테라스 방부목 상판 부분 교체', desc:'부식된 상판만 선별 교체해 비용을 최소화한 현장.' },
+    { cat:'부분보수', loc:'서울 양재동', title:'상가 외부 데크 오일스테인 복원', desc:'표면 오염 세척 및 내후성 오일스테인 재도장 마감.' }
+  ];
+  let current = 'all';
+  function setFilter(f, el) {
+    current = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    render();
+  }
+  function render() {
+    const q = document.getElementById('q').value.trim();
+    const filtered = data.filter(d =>
+      (current === 'all' || d.cat === current) &&
+      (d.loc.includes(q) || d.title.includes(q) || d.desc.includes(q))
+    );
+    document.getElementById('list').innerHTML = filtered.map(d => `
+      <div class="item">
+        <div class="tag">${d.loc} · ${d.cat}</div>
+        <h2>${d.title}</h2>
+        <p>${d.desc}</p>
+      </div>
+    `).join('') || '<p style="color:#a3a3a3;">검색 결과가 없습니다.</p>';
+  }
+  render();
+</script>
+</body>
+</html>
