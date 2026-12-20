@@ -50,58 +50,73 @@
     nav { display: flex; gap: 24px; font-size: 13px; color: var(--muted); }
     nav a:hover { color: var(--text); }
 
-    /* Hero Slider (기존 대비 약 1/3 높이) */
+ /* Hero Slider (이미지 전체가 잘리지 않고 다 보이도록 contain 적용) */
     .hero {
-      position: relative; height: 280px;
-      margin-top: 57px; overflow: hidden;
-      background: #2b2622;
-      border-bottom: 1px solid var(--line);
+      position: relative;
+      max-width: var(--max);
+      margin: 73px auto 0;
+      padding: 0 24px;
+    }
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 360px;
     }
     .slide {
-      position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease;
+      display: none;
+      width: 100%;
+      text-align: center;
     }
-    .slide.active { opacity: 1; }
-    .slide img { height: 100%; filter: brightness(0.5); }
+    .slide.active {
+      display: block;
+    }
+    .slide img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain; /* 이미지가 잘리지 않고 전체가 다 보임 */
+      margin: 0 auto;
+    }
     .hero-content {
-      position: absolute; inset: 0; z-index: 2;
-      max-width: var(--max); margin: 0 auto; padding: 0 24px;
-      display: flex; flex-direction: column; justify-content: center;
-      color: #ffffff;
+      position: static;
+      text-align: center;
+      padding: 28px 16px 8px;
+      color: var(--text);
     }
     .eyebrow {
-      font-size: 11px; letter-spacing: 0.16em; color: #e8cfa9;
-      text-transform: uppercase; margin-bottom: 8px;
+      font-size: 11px; letter-spacing: 0.16em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 8px; font-weight: 600;
     }
     .hero h1 {
-      font-size: clamp(22px, 3.2vw, 32px); font-weight: 700; line-height: 1.28;
-      letter-spacing: -0.02em; margin-bottom: 10px; max-width: 680px;
+      font-size: clamp(22px, 3vw, 30px); font-weight: 700; line-height: 1.3;
+      letter-spacing: -0.02em; margin-bottom: 10px;
     }
-    .hero p { color: #f0ebe4; max-width: 560px; font-size: 14px; margin-bottom: 18px; }
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero p { color: var(--muted); max-width: 600px; font-size: 14px; margin: 0 auto 20px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .btn {
-      display: inline-block; padding: 11px 20px; font-size: 13px; font-weight: 600;
+      display: inline-block; padding: 11px 22px; font-size: 13px; font-weight: 600;
       letter-spacing: 0.04em; border: 1px solid var(--text); transition: 0.2s; cursor: pointer;
     }
     .btn.primary { background: var(--text); color: #ffffff; border-color: var(--text); }
     .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn.ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
     .btn.ghost:hover { background: var(--surface-soft); }
 
-    /* 히어로 위 버튼 전용 */
-    .hero .btn.primary { background: #ffffff; color: #221f1c; border-color: #ffffff; }
-    .hero .btn.primary:hover { background: #d4a373; border-color: #d4a373; color: #111; }
-    .hero .btn.ghost { background: rgba(255,255,255,0.12); color: #ffffff; border-color: rgba(255,255,255,0.5); }
-    .hero .btn.ghost:hover { background: rgba(255,255,255,0.22); }
-
     .slider-dots {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 8px; z-index: 3;
+      display: flex; gap: 8px; justify-content: center; margin-top: 14px;
     }
     .dot {
-      width: 24px; height: 2px; background: rgba(255,255,255,0.4);
+      width: 24px; height: 3px; background: var(--line);
       cursor: pointer; border: none; transition: 0.3s;
     }
-    .dot.active { background: #e8cfa9; }
+    .dot.active { background: var(--accent); }
 
     /* Sections */
     section { max-width: var(--max); margin: 0 auto; padding: 72px 24px; }
